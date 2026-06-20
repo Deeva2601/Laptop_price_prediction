@@ -1,0 +1,114 @@
+<!-- Deeva Jain | 0827CI231032 -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaptopGenius AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="brand">
+            <div class="logo"></div>
+            <h2>LaptopGenius AI</h2>
+        </div>
+        <div class="tag">SaaS ML Dashboard</div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="container">
+
+        <!-- LEFT INFO PANEL -->
+        <div class="info-card">
+            <h1>Smart Laptop Price Prediction</h1>
+            <p>
+                Enter hardware specifications and get AI-powered estimated pricing instantly.
+            </p>
+
+            <div class="mini-stats">
+                <div>⚡ Fast ML Model</div>
+                <div>🎯 High Accuracy</div>
+                <div>📊 Real Dataset Trained</div>
+            </div>
+
+            <div class="result-box">
+                {% if prediction_text %}
+                    <h2>{{ prediction_text }}</h2>
+                    <span class="badge">{{ badge }}</span>
+                {% else %}
+                    <p>Prediction will appear here</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- RIGHT FORM PANEL -->
+        <div class="form-card">
+
+            <h2>Enter Specifications</h2>
+
+            <form method="POST" action="/predict">
+
+                <div class="grid">
+
+                    <select name="brand">
+                        <option>HP</option>
+                        <option>Dell</option>
+                        <option>Lenovo</option>
+                        <option>Asus</option>
+                        <option>Apple</option>
+                        <option>Acer</option>
+                        <option>MSI</option>
+                    </select>
+
+                    <input type="number" name="Ram" placeholder="RAM (GB)">
+
+                    <input type="number" name="ROM" placeholder="Storage (GB)">
+
+                    <select name="Ram_type">
+                        <option>DDR4</option>
+                        <option>DDR5</option>
+                        <option>LPDDR5</option>
+                    </select>
+
+                    <select name="ROM_type">
+                        <option>SSD</option>
+                        <option>HDD</option>
+                    </select>
+
+                    <input type="number" name="Cores" placeholder="CPU Cores">
+                    <input type="number" name="Threads" placeholder="Threads">
+                    <input type="number" step="0.1" name="PPI" placeholder="PPI">
+                    <input type="number" step="0.1" name="spec_rating" placeholder="Spec Rating">
+                    <input type="number" name="CPU_Score" placeholder="CPU Score">
+                    <input type="number" name="GPU_Score" placeholder="GPU Score">
+
+                    <select name="OS">
+                        <option>Windows 11</option>
+                        <option>Windows 10</option>
+                        <option>Mac OS</option>
+                        <option>Ubuntu</option>
+                    </select>
+
+                    <input type="number" name="warranty" placeholder="Warranty (Years)">
+                </div>
+
+                <button type="submit">Predict Price →</button>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
